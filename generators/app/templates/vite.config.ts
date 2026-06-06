@@ -1,0 +1,26 @@
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import path from "path";
+
+export default defineConfig({
+    plugins: [react()],
+    build: {
+        lib: {
+            entry: path.resolve(__dirname, "src/renderer.tsx"),
+            formats: ["es"],
+            fileName: () => "renderer.js",
+            name: "PluginRenderer",
+        },
+        outDir: "dist",
+        emptyOutDir: false,
+        rollupOptions: {
+            external: ["react", "react-dom", "react/jsx-runtime"],
+            output: {
+                globals: {
+                    react: "React",
+                    "react-dom": "ReactDOM",
+                },
+            },
+        },
+    },
+});

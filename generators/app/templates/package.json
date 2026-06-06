@@ -1,0 +1,31 @@
+{
+  "name": "<%= name %>",
+  "version": "1.0.0",
+  "main": "main.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json && vite build",
+    "dev": "vite build --watch",
+    "package": "npm run build && (cd dist && bestzip ../component.zip ../manifest.json ../icon.png main.js renderer.js ../README.md)"
+  },
+  "author": {
+    "name": "<%= authorName %>",
+    "url": "<%= authorURL %>"
+  },
+  "keywords": [],
+  "license": "ISC",
+  "description": "<%= description %>",
+  "dependencies": {},
+  "peerDependencies": {
+    "react-dom": "^18.0.0 || ^19.0.0",
+    "reactflow": "^11.11.4"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.14",
+    "@vitejs/plugin-react": "^6.0.2",
+    "vite": "^8.0.14",
+    "typescript": "^6.0.3",
+    "@micklsm/dot-workspace-components-sdk": "^0.1.1",
+    "rolldown": "^1.0.3",
+    "bestzip": "^2.2.5"
+  }
+}
